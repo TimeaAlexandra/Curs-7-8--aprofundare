@@ -1,65 +1,211 @@
-# Student Directory
+# Student Directory — proiect inițial
 
-Aplicație Django pentru afișarea unei liste de studenți printr-un API REST. Proiectul este folosit la exercițiul de aprofundare pentru cursurile 7 și 8 de Tehnologii Web.
+Exercițiu de aprofundare pentru cursurile 7 și 8 de Tehnologii Web, anul universitar 2026–2027.
 
-## Cerințe
-
-- Python 3.10 sau o versiune ulterioară
-- Django 5.2
+Proiectul oferă structura inițială a aplicației Student Directory și permite obținerea listei studenților din exemplul prezentat la curs. Completați cele șase secțiuni marcate `TODO` în cod și răspunsurile din acest fișier, conform enunțului exercițiului și materialelor de curs.
 
 ## Instalare și pornire
 
-Deschide un terminal în folderul proiectului și creează un mediu virtual.
+Utilizați Python 3.10 sau o versiune ulterioară compatibilă cu Django 5.2. Verificați versiunea instalată prin comanda `python3 --version` pe macOS/Linux sau `py --version` pe Windows.
 
-### Windows PowerShell
+Dezarhivați fișierul `student-directory-starter.zip` și deschideți un terminal în directorul care conține folderul extras. Executați comenzile corespunzătoare sistemului de operare. Dacă terminalul este deja deschis în folderul `student-directory-starter`, omiteți comanda `cd student-directory-starter`.
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-```
-
-### macOS / Linux
+macOS / Linux:
 
 ```sh
+cd student-directory-starter
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python manage.py check
 python manage.py migrate
+python manage.py test students
 python manage.py runserver
 ```
 
-Serverul pornește la <http://127.0.0.1:8000/>.
+Windows PowerShell:
 
-## API
-
-| Metodă | Adresă | Descriere |
-| --- | --- | --- |
-| `GET` | `/api/students/` | Returnează lista studenților în format JSON. |
-| `GET` | `/api/students/<id>/` | Returnează datele unui student. Ruta este de completat în exercițiu. |
-| `GET` | `/api/health/` | Verifică starea serviciului. Ruta este de completat în exercițiu. |
-
-Lista inițială este disponibilă la <http://127.0.0.1:8000/api/students/>. În proiectul inițial, rutele pentru detaliile studentului și verificarea stării, precum și restricția metodei GET, sunt cerințe de implementat.
-
-## Verificare
-
-Rulează verificările Django și testele aplicației cu:
-
-```sh
+```powershell
+cd student-directory-starter
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python manage.py check
+python manage.py migrate
 python manage.py test students
+python manage.py runserver
 ```
+
+Dacă activarea mediului virtual este blocată în PowerShell, omiteți comanda de activare și utilizați `.\.venv\Scripts\python.exe` în loc de `python` în comenzile ulterioare.
+
+După pornirea serverului, deschideți <http://127.0.0.1:8000/api/students/>. Răspunsul trebuie să conțină lista celor doi studenți, în format JSON. Opriți serverul cu Ctrl+C.
+
+Ruta `/` nu este definită în proiect; accesarea adresei <http://127.0.0.1:8000/> returnează codul HTTP 404.
+
+Datele despre studenți sunt fictive și sunt păstrate în lista Python `STUDENTS`. Comanda `migrate` creează tabelele standard Django în baza SQLite. Datele din `STUDENTS` nu sunt salvate în această bază.
+
+Configurația proiectului și valoarea demonstrativă a parametrului `SECRET_KEY` sunt destinate exclusiv rulării locale.
 
 ## Structura proiectului
 
 ```text
-.
-├── config/       # Configurația proiectului Django și rutele principale
-├── students/     # Aplicația pentru datele și rutele studenților
-├── manage.py     # Utilitarul de administrare Django
-└── requirements.txt
+student-directory-starter/
+├── manage.py
+├── requirements.txt
+├── README.md
+├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+└── students/
+    ├── __init__.py
+    ├── apps.py
+    ├── admin.py
+    ├── models.py
+    ├── migrations/__init__.py
+    ├── urls.py
+    ├── views.py
+    └── tests.py
 ```
 
-Datele studenților sunt fictive și sunt păstrate în lista Python `STUDENTS`; nu sunt salvate în baza SQLite. Cheia `SECRET_KEY` din configurație este demonstrativă și destinată rulării locale.
+## E1 — Analiza structurii proiectului
+
+Explicați pe scurt, cu propriile cuvinte, rolul fiecărui fișier:
+
+| Fișier | Rol |
+| --- | --- |
+| `config/settings.py` | De completat. |
+| `config/urls.py` | De completat. |
+| `students/urls.py` | De completat. |
+| `students/views.py` | De completat. |
+| `students/tests.py` | De completat. |
+
+Descrieți traseul unei cereri HTTP, de la primirea acesteia de către aplicația Django până la generarea răspunsului:
+
+*De completat.*
+
+## E2 — Completarea serviciului REST
+
+Completați secțiunile marcate `TODO 1`–`TODO 5` în fișierele `students/views.py` și `students/urls.py`:
+
+| Marcaj | Fișier | Sarcină | Cerință |
+| --- | --- | --- | --- |
+| `TODO 1` | `students/views.py` | Permiteți numai cereri GET pentru lista studenților, folosind decoratorul `require_GET`. | E2.c |
+| `TODO 2` | `students/views.py` | Returnați datele studentului solicitat în format JSON, cu codul HTTP 200, sau un răspuns 404 dacă studentul nu există. Utilizați lista `STUDENTS`. | E2.a |
+| `TODO 3` | `students/views.py` | Implementați verificarea stării serviciului: codul HTTP 200 și răspunsul JSON `{"status": "ok"}`. | E2.b |
+| `TODO 4` | `students/urls.py` | Adăugați ruta pentru obținerea datelor unui student pe baza identificatorului său. | E2.d |
+| `TODO 5` | `students/urls.py` | Adăugați ruta pentru verificarea stării serviciului, accesibilă la `/api/health/`. | E2.d |
+
+În proiectul inițial, funcțiile `student_detail` și `health` returnează provizoriu codul HTTP 501. Rutele corespunzătoare nu sunt încă definite, astfel încât cererile către aceste adrese primesc răspunsul 404. Înlocuiți răspunsurile provizorii și adăugați rutele conform cerințelor.
+
+## E3 — Testarea serviciului REST
+
+### Verificarea răspunsurilor HTTP
+
+Verificați cele cinci cereri din tabel. Coloana a doua descrie comportamentul proiectului inițial, iar coloana a treia indică rezultatele cerute după completarea exercițiului.
+
+| Cerere | În proiectul inițial | După completarea exercițiului |
+| --- | --- | --- |
+| GET `/api/students/` | 200, lista celor doi studenți | 200, lista studenților |
+| GET `/api/students/2/` | 404, rută nedefinită | 200, datele studentului Radu Ionescu |
+| GET `/api/students/999/` | 404, rută nedefinită | 404, student inexistent |
+| GET `/api/health/` | 404, rută nedefinită | 200, `{"status": "ok"}` |
+| POST `/api/students/` prin Django Test Client | 200, metoda nu este încă restricționată | 405, metodă nepermisă |
+
+Mențineți serverul pornit în primul terminal. Dacă l-ați oprit, porniți-l din nou prin comanda `python manage.py runserver`, din folderul proiectului, cu mediul virtual activat. Deschideți un al doilea terminal și executați următoarele comenzi pentru cererile GET:
+
+```sh
+curl -i http://127.0.0.1:8000/api/students/
+curl -i http://127.0.0.1:8000/api/students/2/
+curl -i http://127.0.0.1:8000/api/students/999/
+curl -i http://127.0.0.1:8000/api/health/
+```
+
+Pe Windows, utilizați `curl.exe` în loc de `curl`.
+
+Pentru verificarea cererii POST, accesați folderul `student-directory-starter` în al doilea terminal și activați mediul virtual:
+
+macOS / Linux:
+
+```sh
+source .venv/bin/activate
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Apoi deschideți consola Django:
+
+```sh
+python manage.py shell
+```
+
+Executați în consolă:
+
+```python
+from django.test import Client, override_settings
+
+with override_settings(ALLOWED_HOSTS=["testserver"]):
+    response = Client().post("/api/students/")
+    print(response.status_code)
+```
+
+În consola interactivă standard, apăsați Enter pe o linie goală pentru a executa blocul. După aplicarea decoratorului `require_GET`, rezultatul trebuie să fie 405. Închideți consola prin comanda `exit()`.
+
+Django Test Client nu verifică implicit protecția CSRF. O cerere POST trimisă prin curl poate primi codul 403 din cauza acestei protecții, înainte de executarea funcției care tratează cererea.
+
+### Testul automat
+
+În `students/tests.py`, completați secțiunea `TODO 6` prin adăugarea unui test pentru `/api/health/`. Testul trebuie să verifice atât codul HTTP 200, cât și conținutul JSON `{"status": "ok"}`.
+
+Din folderul proiectului, cu mediul virtual activat, executați:
+
+```sh
+python manage.py test students
+```
+
+Proiectul inițial conține un singur test, pentru lista studenților. Acest test este deja implementat; executarea sa cu succes nu confirmă îndeplinirea celorlalte cerințe.
+
+### Rezultatele verificărilor
+
+Versiunile Python și Django utilizate: *De completat.*
+
+Rezultatul executării testelor automate: *De completat cu rezultatul obținut.*
+
+Dovezi pentru cele cinci cereri din tabel: *De completat cu rezultatele comenzilor sau cu capturi de ecran.*
+
+## E4 — Explicarea soluției
+
+1. De ce este utilizată metoda HTTP GET pentru obținerea informațiilor despre studenți?
+
+   GET este metoda HTTP destinată citirii datelor. Este sigură, adică nu modifică nimic pe server, și idempotentă, adică repetarea cererii dă același rezultat. Pentru că doar citim datele, GET este potrivit; POST, PUT sau DELETE se folosesc pentru crearea, modificarea sau ștergerea lor.
+
+2. Care este diferența dintre `HttpResponse` și `JsonResponse` în Django?
+
+   HttpResponse este răspunsul general: conține orice text, iar tipul conținutului (de obicei text/html) trebuie setat manual pentru alte formate. JsonResponse este o subclasă a lui care transformă automat un dicționar Python în JSON și setează antetul Content-Type: application/json.
+
+3. Cum identifică Django funcția care trebuie executată pentru un anumit URL?
+
+   Django pornește de la ROOT_URLCONF (config/urls.py) și compară adresa cererii, în ordine, cu rutele din urlpatterns. Rutele cu include() trimit restul adresei către alt fișier de rute (students/urls.py). Prima rută care se potrivește indică funcția din views.py care va fi apelată, iar valorile din URL (ex. <int:student_id>) îi sunt transmise ca parametri.
+
+
+4. De ce este potrivit codul HTTP 404 atunci când studentul solicitat nu există?
+
+    Codul 404 Not Found înseamnă că resursa cerută (aici, studentul cu acel identificator) nu există pe server. Cererea este corectă ca format, deci nu este o eroare a clientului de tip 400 și nici o eroare a serverului (500). Clientul primește astfel informația exactă: adresa e validă, dar studentul nu există.
+
+## Declararea utilizării instrumentelor de inteligență artificială
+
+Dacă ați folosit instrumente de inteligență artificială, precizați care au fost acestea, pentru ce le-ați folosit și cum ați verificat rezultatele, conform fișei disciplinei. Dacă nu ați folosit astfel de instrumente, menționați acest lucru.
+
+*Declarație individuală: de completat.*
+
+## Predare
+
+Includeți în arhiva cu rezolvarea individuală codul sursă, fișierul `README.md` cu răspunsurile și rezultatele verificărilor, testele și `requirements.txt`.
+
+Înainte de arhivare, excludeți directoarele `.venv` și `__pycache__`, baza locală `db.sqlite3` și fișierele temporare. Nu includeți parole, token-uri sau chei API.
